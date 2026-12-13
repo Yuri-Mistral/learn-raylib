@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shapes &amp; Colors &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Lesson 3</span> Shapes &amp; Colors</h1>
+<p class="lede">raylib draws rectangles, circles, lines and triangles. Coordinates are pixels, origin at the top-left, y grows downward.</p>
+
+<h2>Drawing shapes</h2>
+<pre class="code"><code class="lang-c">DrawRectangle(100, 100, 200, 120, RED);        // x, y, width, height
+DrawCircle(400, 150, 50, BLUE);                 // centerX, centerY, radius
+DrawCircleV((Vector2){ 550, 150 }, 50, GREEN);  // center as Vector2
+DrawLine(100, 300, 700, 300, BLACK);            // startX, startY, endX, endY
+DrawTriangle((Vector2){ 400, 380 }, (Vector2){ 340, 440 }, (Vector2){ 460, 440 }, GOLD);</code></pre>
+<p>Each shape has variants: <code>DrawRectangle</code> / <code>DrawRectangleRec</code> / <code>DrawRectangleLines</code>, <code>DrawCircle</code> / <code>DrawCircleV</code> / <code>DrawCircleLines</code>, and so on. Use <code>*Rec</code> and <code>*V</code> versions when you already have <code>Rectangle</code> / <code>Vector2</code> values.</p>
+<pre class="code"><code class="lang-c">Rectangle sky = { 0, 0, 800, 450 };
+DrawRectangleRec(sky, SKYBLUE);
+Rectangle ground = { 0, 380, 800, 70 };
+DrawRectangleRec(ground, DARKGREEN);
+DrawRectangleLines(100, 100, 200, 120, BLACK);    // outline only</code></pre>
+<p>The structs are plain C:</p>
+<pre class="code"><code class="lang-c">typedef struct Vector2 { float x; float y; } Vector2;
+typedef struct Rectangle { float x; float y; float width; float height; } Rectangle;
+typedef struct Color { unsigned char r, g, b, a; } Color;</code></pre>
+
+<h2>Colors</h2>
+<p>raylib ships named colors: <code>RAYWHITE</code>, <code>LIGHTGRAY</code>, <code>GRAY</code>, <code>DARKGRAY</code>, <code>RED</code>, <code>GREEN</code>, <code>BLUE</code>, <code>YELLOW</code>, <code>GOLD</code>, <code>ORANGE</code>, <code>PURPLE</code>, <code>BLACK</code>, <code>WHITE</code>, <code>BLANK</code> (transparent) and more. Build your own with <code>Color</code> and make it translucent with <code>Fade</code>:</p>
+<pre class="code"><code class="lang-c">Color myPurple = { 120, 60, 200, 255 };        // r, g, b, alpha (0-255)
+DrawRectangle(50, 50, 100, 100, myPurple);
+DrawRectangle(70, 70, 100, 100, Fade(RED, 0.5f)); // 50% transparent red</code></pre>
+
+<h2>A tiny scene</h2>
+<pre class="code"><code class="lang-c">InitWindow(800, 450, "Shapes");
+SetTargetFPS(60);
+while (!WindowShouldClose()) {
+    BeginDrawing();
+        ClearBackground(RAYWHITE);
+        DrawRectangle(0, 380, 800, 70, DARKGREEN);          // grass
+        DrawCircle(650, 80, 45, YELLOW);                     // sun
+        DrawRectangle(150, 230, 180, 150, BROWN);            // house body
+        DrawTriangle((Vector2){ 140, 230 }, (Vector2){ 240, 160 }, (Vector2){ 340, 230 }, RED); // roof
+        DrawRectangle(210, 300, 60, 80, BLACK);              // door
+    EndDrawing();
+}
+CloseWindow();</code></pre>
+<div class="tip"><strong>Tip:</strong> Remember: y increases <em>downward</em>. <code>(0, 0)</code> is the top-left corner.</div>
+<h2>Try it</h2>
+<p>Draw a simple picture &mdash; a house (rectangle + triangle roof), a sun (yellow circle), grass (green rectangle at the bottom). Then redraw it with your custom colors.</p>
+
+<div class="pager"><a class="prev" href="02-game-loop.html">&larr; The Game Loop</a><a class="next" href="04-text.html">Text &amp; Fonts &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

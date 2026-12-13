@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1>Learn raylib with C</h1>
+<p class="lede">A concept-per-page guide that takes you from an empty folder to two finished programs: a music player and a small game. You already know C &mdash; this site teaches you raylib.</p>
+
+<h2>What is raylib?</h2>
+<p><a href="https://www.raylib.com">raylib</a> is a simple, open-source C library for making games and graphical programs. You get a window, drawing, input, sound and textures with a handful of functions &mdash; no engine, no boilerplate. It is used for prototypes, game jams, tools and teaching, and it compiles to Windows, macOS, Linux, the web and even consoles.</p>
+
+<h2>What you need to know first</h2>
+<p>You should already be comfortable with C: variables, functions, <code>struct</code>s, pointers and compiling with <code>gcc</code>/<code>clang</code>. Everything else &mdash; windows, drawing, input, audio &mdash; is what this site teaches.</p>
+
+<h2>The learning path</h2>
+<p>Work through the pages in order. Type every code sample yourself &mdash; do not copy-paste &mdash; and experiment: change numbers, break things, fix them.</p>
+<table class="path">
+<tr><th>Page</th><th>Concept</th><th>You will be able to&hellip;</th></tr>
+<tr><td><a href="01-setup.html">1. Setup</a></td><td>Installing raylib, compiling</td><td>open your first window</td></tr>
+<tr><td><a href="02-game-loop.html">2. Game loop</a></td><td><code>InitWindow</code> / loop / <code>BeginDrawing</code></td><td>run code every frame</td></tr>
+<tr><td><a href="03-shapes.html">3. Shapes</a></td><td>Rectangles, circles, lines, colors</td><td>draw a simple scene</td></tr>
+<tr><td><a href="04-text.html">4. Text</a></td><td><code>DrawText</code>, fonts, formatting</td><td>show text and numbers</td></tr>
+<tr><td><a href="05-input.html">5. Input</a></td><td>Keyboard &amp; mouse</td><td>make things react to keys/clicks</td></tr>
+<tr><td><a href="06-textures.html">6. Textures</a></td><td>Loading &amp; drawing images</td><td>put sprites on screen</td></tr>
+<tr><td><a href="07-audio.html">7. Audio</a></td><td>Sounds &amp; streaming music</td><td>play effects and songs</td></tr>
+<tr><td><a href="08-logic.html">8. Logic</a></td><td>Delta time, collision, states</td><td>move &amp; collide objects</td></tr>
+<tr><td><a href="09-music-player.html">9. Project</a></td><td>Music player</td><td>ship a real program</td></tr>
+<tr><td><a href="10-game.html">10. Project</a></td><td>Coin Catcher game</td><td>ship a playable game</td></tr>
+</table>
+
+<h2>Quick start cheat sheet</h2>
+<p>Build raylib once, then compile any program against it. On Linux, after building raylib from source:</p>
+<pre class="code"><code class="lang-bash"># once: build raylib (see setup page)
+git clone --depth 1 https://github.com/raysan5/raylib.git
+cd raylib/src &amp;&amp; make PLATFORM=PLATFORM_DESKTOP &amp;&amp; cd ../..
+# every program afterwards:
+gcc main.c -o main -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+./main</code></pre>
+<p>Full per-OS instructions are on the <a href="01-setup.html">setup page</a>.</p>
+
+<div class="tip">Serve this site locally with <code>python3 -m http.server</code> from the site folder and open <code>http://localhost:8000</code> &mdash; or just open <code>index.html</code> directly in a browser.</div>
+
+<div class="pager"><span></span><a class="next" href="01-setup.html">Setup &amp; Your First Window &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

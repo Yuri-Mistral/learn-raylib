@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup &amp; Your First Window &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Lesson 1</span> Setup &amp; Your First Window</h1>
+<p class="lede">Install raylib, write a 15-line program and open a window. This page covers Linux, macOS and Windows.</p>
+
+<h2>1. Get a C compiler</h2>
+<ul>
+<li><strong>Linux:</strong> <code>sudo apt install build-essential</code> (Debian/Ubuntu) or your distro's equivalent.</li>
+<li><strong>macOS:</strong> <code>xcode-select --install</code> or <code>brew install llvm</code>.</li>
+<li><strong>Windows:</strong> install <a href="https://www.msys2.org">MSYS2</a> and run <code>pacman -S mingw-w64-x86_64-gcc</code>, or use Visual Studio with the C workload.</li>
+</ul>
+
+<h2>2. Install raylib</h2>
+<p><strong>Linux (build from source, always works):</strong></p>
+<pre class="code"><code class="lang-bash">sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
+git clone --depth 1 https://github.com/raysan5/raylib.git
+cd raylib/src
+make PLATFORM=PLATFORM_DESKTOP        # builds libraylib.a
+# optional, system-wide install:
+sudo make install</code></pre>
+<p><strong>Linux (package manager, if available):</strong> on recent Debian/Ubuntu you can try <code>sudo apt install libraylib-dev</code>.</p>
+<p><strong>macOS:</strong> <code>brew install raylib</code></p>
+<p><strong>Windows:</strong> <code>pacman -S mingw-w64-x86_64-raylib</code> in MSYS2, or install via <code>vcpkg</code>, or download the prebuilt installer from the <a href="https://github.com/raysan5/raylib/releases">raylib releases</a>.</p>
+
+<h2>3. Your first program</h2>
+<p>Create <code>main.c</code>:</p>
+<pre class="code"><code class="lang-c">#include "raylib.h"
+
+int main(void)
+{
+    InitWindow(800, 450, "My First Window");
+    SetTargetFPS(60);
+
+    while (!WindowShouldClose()) {
+        BeginDrawing();
+            ClearBackground(RAYWHITE);
+            DrawText("Hello, raylib!", 300, 210, 30, GRAY);
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;
+}</code></pre>
+
+<h2>4. Compile and run</h2>
+<p>Linux:</p>
+<pre class="code"><code class="lang-bash">gcc main.c -o main -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 &amp;&amp; ./main</code></pre>
+<p>macOS:</p>
+<pre class="code"><code class="lang-bash">cc main.c -o main -lraylib -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo &amp;&amp; ./main</code></pre>
+<p>Windows (MSYS2 MinGW):</p>
+<pre class="code"><code class="lang-bash">gcc main.c -o main.exe -lraylib -lopengl32 -lgdi32 -lwinmm &amp;&amp; ./main.exe</code></pre>
+
+<h2>What each line does</h2>
+<ul>
+<li><code>InitWindow(800, 450, "...")</code> opens an 800&times;450 pixel window with a title.</li>
+<li><code>SetTargetFPS(60)</code> caps the loop at 60 frames per second.</li>
+<li><code>while (!WindowShouldClose())</code> loops until you press ESC or close the window.</li>
+<li>Everything you draw goes between <code>BeginDrawing()</code> and <code>EndDrawing()</code>.</li>
+<li><code>ClearBackground(RAYWHITE)</code> fills the frame with a color before drawing.</li>
+<li><code>CloseWindow()</code> frees everything when you quit.</li>
+</ul>
+
+<div class="warn"><strong>Watch out:</strong> If the window opens and instantly closes, you probably forgot the <code>while</code> loop &mdash; that is exactly what lesson 2 explains.</div>
+<div class="tip"><strong>Tip:</strong> Linker errors like <code>cannot find -lraylib</code> mean the compiler can't find the library &mdash; go back to step 2.</div>
+<h2>Try it</h2>
+<p>Change the window size and title, and change <code>RAYWHITE</code> to <code>BLACK</code> (then use <code>WHITE</code> for the text so it stays visible). Recompile, run, observe.</p>
+
+<div class="pager"><a class="prev" href="index.html">&larr; Home</a><a class="next" href="02-game-loop.html">The Game Loop &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

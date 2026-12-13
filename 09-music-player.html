@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project: Music Player &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Project 9</span> Music Player</h1>
+<p class="lede">A complete command-line music player: pass an audio file as an argument, control playback from the keyboard, and watch a progress bar. Uses everything from lesson 7.</p>
+
+<h2>What it does</h2>
+<ul>
+<li>Plays any music file you pass it: <code>./player song.mp3</code></li>
+<li><strong>SPACE</strong> play/pause, <strong>R</strong> restart, <strong>UP/DOWN</strong> volume, <strong>&larr;/&rarr;</strong> seek 5 seconds</li>
+<li>Shows status, elapsed/total time and a progress bar</li>
+</ul>
+
+<h2>Complete code &mdash; <code>player.c</code></h2>
+<pre class="code"><code class="lang-c">#include "raylib.h"
+
+int main(int argc, char **argv)
+{
+    const char *musicPath = (argc &gt; 1) ? argv[1] : "music.mp3";
+
+    InitWindow(480, 300, "raylib Music Player");
+    InitAudioDevice();
+    SetTargetFPS(60);
+
+    Music music = LoadMusicStream(musicPath);
+    if (!IsMusicStreamValid(music)) {
+        TraceLog(LOG_ERROR, "Could not load: %s", musicPath);
+        CloseAudioDevice();
+        CloseWindow();
+        return 1;
+    }
+    PlayMusicStream(music);
+    float volume = 0.5f;
+    SetMusicVolume(music, volume);
+
+    while (!WindowShouldClose()) {
+        UpdateMusicStream(music);   // keeps the music playing
+
+        if (IsKeyPressed(KEY_SPACE)) {
+            if (IsMusicStreamPlaying(music)) PauseMusicStream(music);
+            else ResumeMusicStream(music);
+        }
+        if (IsKeyPressed(KEY_R)) {
+            StopMusicStream(music);
+            PlayMusicStream(music);
+        }
+        if (IsKeyPressed(KEY_UP)) {
+            volume += 0.1f; if (volume &gt; 1.0f) volume = 1.0f;
+            SetMusicVolume(music, volume);
+        }
+        if (IsKeyPressed(KEY_DOWN)) {
+            volume -= 0.1f; if (volume &lt; 0.0f) volume = 0.0f;
+            SetMusicVolume(music, volume);
+        }
+        if (IsKeyPressed(KEY_RIGHT)) SeekMusicStream(music, GetMusicTimePlayed(music) + 5.0f);
+        if (IsKeyPressed(KEY_LEFT))  SeekMusicStream(music, GetMusicTimePlayed(music) - 5.0f);
+
+        float elapsed = GetMusicTimePlayed(music);
+        float length  = GetMusicTimeLength(music);
+        float progress = (length &gt; 0.0f) ? elapsed / length : 0.0f;
+
+        BeginDrawing();
+            ClearBackground((Color){ 24, 26, 32, 255 });
+            DrawText("raylib Music Player", 20, 20, 24, RAYWHITE);
+            DrawText(TextFormat("File: %s", musicPath), 20, 55, 16, LIGHTGRAY);
+            DrawText(IsMusicStreamPlaying(music) ? "Status: PLAYING" : "Status: PAUSED",
+                     20, 85, 18, IsMusicStreamPlaying(music) ? GREEN : ORANGE);
+            DrawText(TextFormat("Volume: %d%%", (int)(volume * 100)), 20, 115, 16, LIGHTGRAY);
+
+            // progress bar
+            DrawRectangle(20, 160, 440, 12, DARKGRAY);
+            DrawRectangle(20, 160, (int)(440 * progress), 12, GREEN);
+            DrawText(TextFormat("%02d:%02d / %02d:%02d",
+                                (int)elapsed / 60, (int)elapsed % 60,
+                                (int)length / 60, (int)length % 60),
+                     20, 185, 16, LIGHTGRAY);
+
+            DrawText("SPACE play/pause | R restart | UP/DOWN volume | &lt;/&gt; seek 5s",
+                     20, 260, 14, GRAY);
+        EndDrawing();
+    }
+
+    UnloadMusicStream(music);
+    CloseAudioDevice();
+    CloseWindow();
+    return 0;
+}</code></pre>
+
+<h2>Compile &amp; run</h2>
+<pre class="code"><code class="lang-bash"># Linux (see lesson 1 for setup):
+gcc player.c -o player -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+./player mysong.mp3        # or: ./player   (plays music.mp3 from the same folder)
+# macOS:
+cc player.c -o player -lraylib -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo
+./player mysong.mp3</code></pre>
+
+<h2>How it works</h2>
+<ul>
+<li><code>LoadMusicStream(argv[1])</code> opens the file for streaming; <code>IsMusicStreamValid</code> checks it loaded (raylib 5.x). If no argument is given it falls back to <code>music.mp3</code> in the same folder.</li>
+<li><code>UpdateMusicStream(music)</code> at the top of the loop is what actually plays the audio &mdash; without it the song would be silent.</li>
+<li>The progress bar is just two rectangles: a dark track and a green fill whose width is <code>elapsed / length</code>.</li>
+<li>Times are formatted with <code>%02d:%02d</code> via <code>TextFormat</code>.</li>
+</ul>
+
+<h2>Make it yours</h2>
+<ul>
+<li>Load a playlist: keep an array of <code>Music</code>, play the next one when <code>GetMusicTimePlayed</code> reaches the end (check with <code>!IsMusicStreamPlaying</code> after it finishes).</li>
+<li>Load a cover image with <code>LoadTexture</code> (lesson 6) and draw it in the window.</li>
+<li>Add <code>KEY_N</code> / <code>KEY_P</code> for next/previous track, and shuffle with <code>GetRandomValue</code>.</li>
+<li>Play a <code>Sound</code> "click" on every key press.</li>
+</ul>
+
+<div class="pager"><a class="prev" href="08-logic.html">&larr; Movement, Collision &amp; Game States</a><a class="next" href="10-game.html">Project: Coin Catcher &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

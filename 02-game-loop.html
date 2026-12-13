@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Game Loop &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Lesson 2</span> The Game Loop</h1>
+<p class="lede">Every raylib program is one big loop: read input, update the world, draw a frame. 60 times a second.</p>
+
+<h2>The pattern</h2>
+<pre class="code"><code class="lang-c">while (!WindowShouldClose()) {
+    // 1. UPDATE: input, movement, collisions
+    // 2. DRAW:
+    BeginDrawing();
+        ClearBackground(RAYWHITE);
+        // ... DrawSomething() calls ...
+    EndDrawing();
+}</code></pre>
+<p>Each iteration of the <code>while</code> loop is one <em>frame</em>:</p>
+<ol>
+<li><strong>Update</strong> &mdash; read input, move things, check collisions (the code before <code>BeginDrawing</code>).</li>
+<li><strong>Draw</strong> &mdash; everything between <code>BeginDrawing()</code> and <code>EndDrawing()</code>. Each frame starts fresh after <code>ClearBackground()</code> &mdash; nothing persists unless you draw it again.</li>
+</ol>
+
+<h2>Frame rate</h2>
+<p><code>SetTargetFPS(60)</code> makes raylib wait so the loop runs about 60 times per second. <code>GetFPS()</code> tells you the actual rate. If you don't set a target, the loop runs as fast as the machine allows &mdash; which breaks movement speeds, as lesson 8 shows.</p>
+<pre class="code"><code class="lang-c">SetTargetFPS(60);
+// inside the loop, in the drawing section:
+DrawText(TextFormat("FPS: %d", GetFPS()), 10, 10, 20, GREEN);</code></pre>
+
+<h2>Delta time (preview)</h2>
+<p><code>GetFrameTime()</code> returns how many <em>seconds</em> the previous frame took (about 0.016 at 60 FPS). Multiplying speeds by this value makes movement identical on fast and slow machines:</p>
+<pre class="code"><code class="lang-c">float speed = 200.0f;      // pixels per second
+float dt = GetFrameTime();  // seconds since last frame
+x += speed * dt;             // move 200 pixels every second, on any machine</code></pre>
+<div class="tip"><strong>Tip:</strong> Get into the habit now: <strong>update first, then draw</strong>. Input and physics never go inside <code>BeginDrawing</code>/<code>EndDrawing</code>.</div>
+<h2>Try it</h2>
+<p>Add <code>DrawText(TextFormat("FPS: %d", GetFPS()), 10, 10, 20, GREEN);</code> inside the drawing section and watch the number in the corner.</p>
+
+<div class="pager"><a class="prev" href="01-setup.html">&larr; Setup &amp; Your First Window</a><a class="next" href="03-shapes.html">Shapes &amp; Colors &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

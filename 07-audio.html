@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound &amp; Music &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Lesson 7</span> Sound &amp; Music</h1>
+<p class="lede">raylib plays short sound effects (<code>Sound</code>) and long songs streamed from disk (<code>Music</code>). Music streams must be updated every frame &mdash; that is the one big gotcha.</p>
+
+<h2>Setup</h2>
+<pre class="code"><code class="lang-c">InitWindow(800, 450, "Audio demo");
+InitAudioDevice();          // call once, before loading any audio
+SetTargetFPS(60);
+// ... load audio, run loop ...
+CloseAudioDevice();         // ... and close it before CloseWindow()
+CloseWindow();</code></pre>
+<p>Supported formats: <code>.wav</code>, <code>.ogg</code>, <code>.qoa</code> for sounds; add <code>.mp3</code> and <code>.flac</code> for music.</p>
+
+<h2>Sound effects (Sound)</h2>
+<pre class="code"><code class="lang-c">Sound jump = LoadSound("jump.wav");   // load once
+// ... whenever the player jumps:
+PlaySound(jump);                        // instant, can overlap with itself
+// ... when done:
+UnloadSound(jump);</code></pre>
+<p>Load once, play as often as you like &mdash; the whole file is in memory.</p>
+
+<h2>Music (Music stream)</h2>
+<pre class="code"><code class="lang-c">Music song = LoadMusicStream("song.mp3");   // streamed from disk, good for long files
+PlayMusicStream(song);                       // starts playing
+SetMusicVolume(song, 0.5f);
+
+while (!WindowShouldClose()) {
+    UpdateMusicStream(song);                  // EVERY FRAME - keeps the stream playing
+
+    if (IsKeyPressed(KEY_SPACE)) {
+        if (IsMusicStreamPlaying(song)) PauseMusicStream(song);
+        else ResumeMusicStream(song);
+    }
+    // ... rest of loop
+}
+UnloadMusicStream(song);</code></pre>
+<div class="warn"><strong>Watch out:</strong> <code>UpdateMusicStream(music)</code> <strong>must be called once every frame</strong> or the music will stutter or stop. Put it at the top of your game loop, before drawing.</div>
+<p>Useful music functions: <code>PauseMusicStream</code> / <code>ResumeMusicStream</code> / <code>StopMusicStream</code>, <code>IsMusicStreamPlaying</code>, <code>SetMusicVolume(music, 0.0f..1.0f)</code>, <code>GetMusicTimePlayed</code> / <code>GetMusicTimeLength</code> (seconds), <code>SeekMusicStream(music, seconds)</code>.</p>
+
+<h2>Mini example</h2>
+<pre class="code"><code class="lang-c">#include "raylib.h"
+
+int main(void)
+{
+    InitWindow(800, 450, "Audio demo");
+    InitAudioDevice();
+    SetTargetFPS(60);
+
+    Sound beep = LoadSound("beep.wav");
+    Music song = LoadMusicStream("song.mp3");
+    PlayMusicStream(song);
+    SetMusicVolume(song, 0.4f);
+
+    while (!WindowShouldClose()) {
+        UpdateMusicStream(song);                       // the important line
+        if (IsKeyPressed(KEY_SPACE)) PlaySound(beep);  // effect on key press
+
+        BeginDrawing();
+            ClearBackground(RAYWHITE);
+            DrawText(IsMusicStreamPlaying(song) ? "Music: PLAYING (SPACE pauses via lesson 9)"
+                                               : "Music: PAUSED", 20, 20, 20, DARKGRAY);
+            DrawText("Press SPACE for a beep", 20, 50, 20, GRAY);
+        EndDrawing();
+    }
+
+    UnloadSound(beep);
+    UnloadMusicStream(song);
+    CloseAudioDevice();
+    CloseWindow();
+    return 0;
+}</code></pre>
+<h2>Try it</h2>
+<p>This lesson is the foundation of <a href="09-music-player.html">Project 9: the music player</a>. Right now, try: play a sound every time SPACE is pressed, and start looping background music with <code>SetMusicVolume(music, 0.3f)</code>.</p>
+
+<div class="pager"><a class="prev" href="06-textures.html">&larr; Images &amp; Textures</a><a class="next" href="08-logic.html">Movement, Collision &amp; Game States &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

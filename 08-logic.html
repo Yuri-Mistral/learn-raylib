@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movement, Collision &amp; Game States &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Lesson 8</span> Movement, Collision &amp; Game States</h1>
+<p class="lede">Putting lessons together: delta-time movement, rectangle/circle collision, randomness, and an enum-based state machine.</p>
+
+<h2>Delta-time movement</h2>
+<p>Always multiply per-second speeds by <code>GetFrameTime()</code> so the game plays the same speed everywhere:</p>
+<pre class="code"><code class="lang-c">float dt = GetFrameTime();            // seconds since last frame
+if (IsKeyDown(KEY_RIGHT)) player.x += 300.0f * dt;   // 300 px per second
+// clamp to the window so the player can't leave the screen:
+if (player.x &gt; GetScreenWidth() - player.width) player.x = GetScreenWidth() - player.width;</code></pre>
+
+<h2>Collision</h2>
+<pre class="code"><code class="lang-c">bool hit1 = CheckCollisionRecs(playerRect, coinRect);
+bool hit2 = CheckCollisionCircleRec(coinCenter, coinRadius, playerRect);
+bool hit3 = CheckCollisionPointRec(GetMousePosition(), buttonRect);</code></pre>
+<p>All of these return <code>true</code>/<code>false</code> and are cheap enough to call every frame.</p>
+
+<h2>Random numbers</h2>
+<pre class="code"><code class="lang-c">int x = GetRandomValue(50, 750);        // random int in [50, 750]
+float speed = GetRandomValue(100, 300); // works with ints; cast for floats: (float)GetRandomValue(100, 300)</code></pre>
+
+<h2>Game states</h2>
+<p>Real programs have menus, playing and game-over screens. Model them with an <code>enum</code> and a single <code>state</code> variable, then switch behavior on it:</p>
+<pre class="code"><code class="lang-c">typedef enum { STATE_MENU, STATE_PLAYING, STATE_GAMEOVER } GameState;
+GameState state = STATE_MENU;
+
+// in the loop:
+if (state == STATE_MENU &amp;&amp; IsKeyPressed(KEY_ENTER)) state = STATE_PLAYING;
+if (state == STATE_PLAYING) { /* move, collide, score... */ }
+if (state == STATE_GAMEOVER &amp;&amp; IsKeyPressed(KEY_ENTER)) state = STATE_MENU;</code></pre>
+
+<h2>Complete demo: collect the coin</h2>
+<p>Move the blue square with the arrow keys; touch the gold coin to score and respawn it elsewhere:</p>
+<pre class="code"><code class="lang-c">#include "raylib.h"
+
+int main(void)
+{
+    InitWindow(800, 450, "Collect the coin");
+    SetTargetFPS(60);
+
+    Rectangle player = { 100, 200, 40, 40 };
+    float playerSpeed = 300.0f;
+    Vector2 coin = { 500, 200 };
+    float coinRadius = 15.0f;
+    int score = 0;
+
+    while (!WindowShouldClose()) {
+        float dt = GetFrameTime();
+
+        if (IsKeyDown(KEY_LEFT))  player.x -= playerSpeed * dt;
+        if (IsKeyDown(KEY_RIGHT)) player.x += playerSpeed * dt;
+        if (IsKeyDown(KEY_UP))    player.y -= playerSpeed * dt;
+        if (IsKeyDown(KEY_DOWN))  player.y += playerSpeed * dt;
+        if (player.x &lt; 0) player.x = 0;
+        if (player.y &lt; 0) player.y = 0;
+        if (player.x &gt; 800 - player.width)  player.x = 800 - player.width;
+        if (player.y &gt; 450 - player.height) player.y = 450 - player.height;
+
+        if (CheckCollisionCircleRec(coin, coinRadius, player)) {
+            score += 10;
+            coin = (Vector2){ GetRandomValue(30, 770), GetRandomValue(30, 420) };
+        }
+
+        BeginDrawing();
+            ClearBackground(RAYWHITE);
+            DrawRectangleRec(player, BLUE);
+            DrawCircleV(coin, coinRadius, GOLD);
+            DrawText(TextFormat("Score: %d", score), 10, 10, 20, DARKGRAY);
+        EndDrawing();
+    }
+    CloseWindow();
+    return 0;
+}</code></pre>
+<h2>Try it</h2>
+<p>Add a timer, a second coin, or make the coin flee from the player. These three functions &mdash; delta time, collision, states &mdash; are the skeleton of almost every 2D game, including <a href="10-game.html">Project 10</a>.</p>
+
+<div class="pager"><a class="prev" href="07-audio.html">&larr; Sound &amp; Music</a><a class="next" href="09-music-player.html">Project: Music Player &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

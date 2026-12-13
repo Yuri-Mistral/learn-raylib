@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyboard &amp; Mouse Input &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Lesson 5</span> Keyboard &amp; Mouse Input</h1>
+<p class="lede">Three key functions cover 90% of input: <code>IsKeyDown</code> (held), <code>IsKeyPressed</code> (this frame), <code>IsKeyReleased</code>.</p>
+
+<h2>Keyboard</h2>
+<pre class="code"><code class="lang-c">if (IsKeyDown(KEY_RIGHT))  x += 300 * GetFrameTime();  // held: runs every frame
+if (IsKeyPressed(KEY_SPACE)) PlaySound(jumpSound);      // pressed: runs once per press
+if (IsKeyReleased(KEY_ENTER)) StartGame();              // released: runs once when let go</code></pre>
+<p>Keys are constants like <code>KEY_RIGHT</code>, <code>KEY_LEFT</code>, <code>KEY_UP</code>, <code>KEY_DOWN</code>, <code>KEY_SPACE</code>, <code>KEY_ENTER</code>, <code>KEY_A</code>&hellip;<code>KEY_Z</code>, <code>KEY_ESCAPE</code>. By default <code>WindowShouldClose()</code> returns true when ESC is pressed; change that with <code>SetExitKey(KEY_Q)</code> or <code>SetExitKey(0)</code> to disable it.</p>
+
+<h2>Mouse</h2>
+<pre class="code"><code class="lang-c">Vector2 mouse = GetMousePosition();          // mouse.x, mouse.y in pixels
+if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    // clicked this frame, at (mouse.x, mouse.y)
+}
+if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) { /* held */ }</code></pre>
+<p>Mouse buttons: <code>MOUSE_BUTTON_LEFT</code>, <code>MOUSE_BUTTON_RIGHT</code>, <code>MOUSE_BUTTON_MIDDLE</code>.</p>
+
+<h2>Interactive example</h2>
+<p>Move a square with the arrow keys; click anywhere to teleport it; press SPACE to change its color:</p>
+<pre class="code"><code class="lang-c">#include "raylib.h"
+
+int main(void)
+{
+    InitWindow(800, 450, "Input demo");
+    SetTargetFPS(60);
+
+    Vector2 pos = { 400, 225 };
+    int size = 40;
+    Color color = BLUE;
+
+    while (!WindowShouldClose()) {
+        float dt = GetFrameTime();
+        if (IsKeyDown(KEY_LEFT))  pos.x -= 300 * dt;
+        if (IsKeyDown(KEY_RIGHT)) pos.x += 300 * dt;
+        if (IsKeyDown(KEY_UP))    pos.y -= 300 * dt;
+        if (IsKeyDown(KEY_DOWN))  pos.y += 300 * dt;
+
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) pos = GetMousePosition();
+
+        if (IsKeyPressed(KEY_SPACE)) {
+            if (color.r == BLUE.r) color = RED; else color = BLUE;
+        }
+
+        BeginDrawing();
+            ClearBackground(RAYWHITE);
+            DrawRectangleV(pos, (Vector2){ size, size }, color);
+            DrawText("Arrows: move | Click: teleport | SPACE: color", 10, 10, 20, DARKGRAY);
+        EndDrawing();
+    }
+    CloseWindow();
+    return 0;
+}</code></pre>
+<div class="tip"><strong>Tip:</strong> Use <code>IsKeyDown</code> for continuous movement and <code>IsKeyPressed</code> for one-shot actions like jumping or pausing. Mixing them up is the most common beginner bug.</div>
+<h2>Try it</h2>
+<p>Make the square wrap around the screen edges instead of stopping, and add diagonal movement with WASD.</p>
+
+<div class="pager"><a class="prev" href="04-text.html">&larr; Text &amp; Fonts</a><a class="next" href="06-textures.html">Images &amp; Textures &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

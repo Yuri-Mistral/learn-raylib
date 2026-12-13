@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project: Coin Catcher &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Project 10</span> Coin Catcher — a Complete Little Game</h1>
+<p class="lede">Catch falling coins with a basket. Arrow keys to move, 3 lives, game over and restart. Combines lessons 2, 5, 7 and 8 into one playable game.</p>
+
+<h2>How to play</h2>
+<ul>
+<li><strong>&larr; / &rarr;</strong> move the basket</li>
+<li>Catch gold coins: <strong>+10 points</strong></li>
+<li>Miss a coin: <strong>lose a life</strong> &mdash; 3 misses and it's game over</li>
+<li><strong>ENTER</strong> start / restart</li>
+</ul>
+
+<h2>Complete code &mdash; <code>game.c</code></h2>
+<pre class="code"><code class="lang-c">#include "raylib.h"
+
+typedef enum { STATE_MENU, STATE_PLAYING, STATE_GAMEOVER } GameState;
+
+typedef struct { Rectangle rect; float speed; } Basket;
+typedef struct { Vector2 pos; float speed; float radius; bool active; } Coin;
+
+#define SCREEN_W 800
+#define SCREEN_H 450
+#define MAX_COINS 16
+#define MAX_LIVES 3
+
+static Basket basket;
+static Coin coins[MAX_COINS];
+static int score, lives;
+static GameState state;
+static float spawnTimer;
+
+static void ResetGame(void)
+{
+    basket.rect = (Rectangle){ SCREEN_W / 2 - 50, SCREEN_H - 40, 100, 20 };
+    basket.speed = 400.0f;
+    for (int i = 0; i &lt; MAX_COINS; i++) coins[i].active = false;
+    score = 0;
+    lives = MAX_LIVES;
+    spawnTimer = 0.0f;
+    state = STATE_PLAYING;
+}
+
+static void SpawnCoin(void)
+{
+    for (int i = 0; i &lt; MAX_COINS; i++) {
+        if (!coins[i].active) {
+            coins[i].active = true;
+            coins[i].radius = 12.0f;
+            coins[i].pos = (Vector2){ GetRandomValue(20, SCREEN_W - 20), -20 };
+            coins[i].speed = (float)GetRandomValue(150, 350);
+            return;
+        }
+    }
+}
+
+int main(void)
+{
+    InitWindow(SCREEN_W, SCREEN_H, "Coin Catcher");
+    SetTargetFPS(60);
+    state = STATE_MENU;
+
+    while (!WindowShouldClose()) {
+        float dt = GetFrameTime();
+
+        if (state == STATE_MENU &amp;&amp; IsKeyPressed(KEY_ENTER)) ResetGame();
+
+        if (state == STATE_PLAYING) {
+            if (IsKeyDown(KEY_LEFT))  basket.rect.x -= basket.speed * dt;
+            if (IsKeyDown(KEY_RIGHT)) basket.rect.x += basket.speed * dt;
+            if (basket.rect.x &lt; 0) basket.rect.x = 0;
+            if (basket.rect.x &gt; SCREEN_W - basket.rect.width)
+                basket.rect.x = SCREEN_W - basket.rect.width;
+
+            spawnTimer += dt;
+            if (spawnTimer &gt; 0.7f) { SpawnCoin(); spawnTimer = 0.0f; }
+
+            for (int i = 0; i &lt; MAX_COINS; i++) {
+                if (!coins[i].active) continue;
+                coins[i].pos.y += coins[i].speed * dt;
+
+                if (coins[i].pos.y &gt; SCREEN_H + 20) {          // missed
+                    coins[i].active = false;
+                    lives--;
+                    if (lives &lt;= 0) state = STATE_GAMEOVER;
+                } else if (CheckCollisionCircleRec(coins[i].pos, coins[i].radius, basket.rect)) {
+                    coins[i].active = false;                   // caught
+                    score += 10;
+                }
+            }
+        }
+
+        if (state == STATE_GAMEOVER &amp;&amp; IsKeyPressed(KEY_ENTER)) ResetGame();
+
+        BeginDrawing();
+            ClearBackground(RAYWHITE);
+            DrawRectangleRec(basket.rect, BLUE);
+            for (int i = 0; i &lt; MAX_COINS; i++)
+                if (coins[i].active) DrawCircleV(coins[i].pos, coins[i].radius, GOLD);
+            DrawText(TextFormat("Score: %d", score), 10, 10, 20, DARKGRAY);
+            DrawText(TextFormat("Lives: %d", lives), 10, 35, 20, DARKGRAY);
+
+            if (state == STATE_MENU) {
+                DrawText("COIN CATCHER", SCREEN_W / 2 - 110, 180, 40, DARKGRAY);
+                DrawText("Catch the coins, don't let them fall!", SCREEN_W / 2 - 170, 230, 20, GRAY);
+                DrawText("Press ENTER to start", SCREEN_W / 2 - 90, 270, 20, GREEN);
+            }
+            if (state == STATE_GAMEOVER) {
+                DrawText("GAME OVER", SCREEN_W / 2 - 90, 180, 40, RED);
+                DrawText(TextFormat("Final score: %d", score), SCREEN_W / 2 - 70, 235, 20, DARKGRAY);
+                DrawText("Press ENTER to play again", SCREEN_W / 2 - 110, 270, 20, GREEN);
+            }
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;
+}</code></pre>
+
+<h2>Compile &amp; run</h2>
+<pre class="code"><code class="lang-bash"># Linux:
+gcc game.c -o game -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 &amp;&amp; ./game
+# macOS:
+cc game.c -o game -lraylib -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo &amp;&amp; ./game
+# Windows (MSYS2):
+gcc game.c -o game.exe -lraylib -lopengl32 -lgdi32 -lwinmm &amp;&amp; ./game.exe</code></pre>
+
+<h2>How it works, piece by piece</h2>
+<ul>
+<li><strong>Structs</strong> group each object's data: <code>Basket</code> holds a <code>Rectangle</code> + speed, <code>Coin</code> holds position, speed, radius and an <code>active</code> flag.</li>
+<li><strong>Fixed array</strong> <code>coins[MAX_COINS]</code> with an active flag is the simplest way to manage many objects &mdash; no malloc needed.</li>
+<li><strong>Spawning</strong>: a timer adds a new coin every 0.7 s at a random x, just above the screen, with a random fall speed.</li>
+<li><strong>Collision</strong>: <code>CheckCollisionCircleRec</code> for catches; a coin that falls past the bottom deactivates and costs a life.</li>
+<li><strong>States</strong>: <code>STATE_MENU</code> &rarr; <code>STATE_PLAYING</code> &rarr; <code>STATE_GAMEOVER</code>, switched with <code>ENTER</code>.</li>
+<li><strong>All movement uses <code>dt = GetFrameTime()</code></strong>, so the game speed is identical on any PC.</li>
+</ul>
+
+<h2>Make it yours (next challenges)</h2>
+<ul>
+<li>Speed up the spawn timer as the score grows: <code>spawnInterval = 0.7f - score * 0.005f;</code></li>
+<li>Add <em>bombs</em> (red circles) that cost a life when caught.</li>
+<li>Play a <code>Sound</code> on catch and on miss (lesson 7).</li>
+<li>Replace the basket and coins with textures (lesson 6).</li>
+<li>Keep a high score with a simple text file.</li>
+</ul>
+<div class="tip"><strong>Tip:</strong> You finished the course: you can now open a window, draw shapes/sprites/text, read input, play audio, move and collide objects, and structure a real program.</div>
+
+<div class="pager"><a class="prev" href="09-music-player.html">&larr; Project: Music Player</a><a class="next" href="11-next-steps.html">Next Steps &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

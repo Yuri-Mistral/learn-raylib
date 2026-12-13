@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text &amp; Fonts &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Lessons</div>
+      <a href="01-setup.html">1. Setup & first window</a>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1><span class="pagenum">Lesson 4</span> Text &amp; Fonts</h1>
+<p class="lede">Show messages, scores and menus with <code>DrawText</code>, and load your own font files when the default gets boring.</p>
+
+<h2>Drawing text</h2>
+<pre class="code"><code class="lang-c">DrawText("Hello, raylib!", 300, 210, 30, DARKGRAY);
+DrawText(TextFormat("Score: %d  Lives: %d", score, lives), 10, 10, 20, BLACK);</code></pre>
+<ul>
+<li><code>DrawText(text, x, y, fontSize, color)</code> uses raylib's built-in font.</li>
+<li><code>MeasureText(text, fontSize)</code> returns the width in pixels &mdash; use it to center text: <code>x = (800 - MeasureText(msg, 20)) / 2</code>.</li>
+<li><code>TextFormat("Score: %d", score)</code> works like <code>printf</code> and returns a string you can draw. It uses a small internal buffer, so don't hold onto the result for long &mdash; copy it if you need it.</li>
+</ul>
+
+<h2>Centering text properly</h2>
+<pre class="code"><code class="lang-c">const char *msg = "GAME OVER";
+int fontSize = 40;
+int x = (GetScreenWidth() - MeasureText(msg, fontSize)) / 2;
+int y = (GetScreenHeight() - fontSize) / 2;
+DrawText(msg, x, y, fontSize, RED);</code></pre>
+
+<h2>Custom fonts</h2>
+<p>Load a <code>.ttf</code> file with <code>LoadFont</code>, draw with <code>DrawTextEx</code> (which also lets you control letter spacing), and free it with <code>UnloadFont</code>:</p>
+<pre class="code"><code class="lang-c">Font font = LoadFont("assets/myfont.ttf");   // put the .ttf next to your program
+// ... in the draw section:
+DrawTextEx(font, "Hello with style!", (Vector2){ 100, 100 }, 40, 2.0f, MAROON);
+// ... when done:
+UnloadFont(font);</code></pre>
+<div class="warn"><strong>Watch out:</strong> If the font file is missing, raylib prints a warning and returns an invalid font. In raylib 5.x, check with <code>IsFontValid(font)</code> before using it.</div>
+<h2>Try it</h2>
+<p>Draw a centered title and a live counter that increments every second, e.g. <code>DrawText(TextFormat("Time: %.1f", GetTime()), ...)</code>. <code>GetTime()</code> returns seconds since <code>InitWindow</code>.</p>
+
+<div class="pager"><a class="prev" href="03-shapes.html">&larr; Shapes &amp; Colors</a><a class="next" href="05-input.html">Keyboard &amp; Mouse Input &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>
