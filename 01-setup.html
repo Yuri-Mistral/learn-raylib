@@ -39,7 +39,7 @@
 <ul>
 <li><strong>Linux:</strong> <code>sudo apt install build-essential</code> (Debian/Ubuntu) or your distro's equivalent.</li>
 <li><strong>macOS:</strong> <code>xcode-select --install</code> or <code>brew install llvm</code>.</li>
-<li><strong>Windows:</strong> install <a href="https://www.msys2.org">MSYS2</a> and run <code>pacman -S mingw-w64-x86_64-gcc</code>, or use Visual Studio with the C workload.</li>
+<li><strong>Windows:</strong> install <a href="https://www.msys2.org">MSYS2</a>, then open the <strong>MSYS2 MINGW64</strong> terminal from the Start menu (not the plain "MSYS2" one) and run <code>pacman -S mingw-w64-x86_64-toolchain</code>. Or use Visual Studio with the C workload.</li>
 </ul>
 
 <h2>2. Install raylib</h2>
@@ -52,7 +52,7 @@ make PLATFORM=PLATFORM_DESKTOP        # builds libraylib.a
 sudo make install</code></pre>
 <p><strong>Linux (package manager, if available):</strong> on recent Debian/Ubuntu you can try <code>sudo apt install libraylib-dev</code>.</p>
 <p><strong>macOS:</strong> <code>brew install raylib</code></p>
-<p><strong>Windows:</strong> <code>pacman -S mingw-w64-x86_64-raylib</code> in MSYS2, or install via <code>vcpkg</code>, or download the prebuilt installer from the <a href="https://github.com/raysan5/raylib/releases">raylib releases</a>.</p>
+<p><strong>Windows (MSYS2):</strong> in the <strong>MINGW64</strong> terminal run <code>pacman -Syu</code> first (a stale package database causes <code>error: target not found</code>), then <code>pacman -S mingw-w64-x86_64-raylib</code>. Alternatively install via <code>vcpkg</code>, or download the prebuilt installer from the <a href="https://github.com/raysan5/raylib/releases">raylib releases</a>.</p>
 
 <h2>3. Your first program</h2>
 <p>Create <code>main.c</code>:</p>
@@ -80,7 +80,11 @@ int main(void)
 <p>macOS:</p>
 <pre class="code"><code class="lang-bash">cc main.c -o main -lraylib -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo &amp;&amp; ./main</code></pre>
 <p>Windows (MSYS2 MinGW):</p>
-<pre class="code"><code class="lang-bash">gcc main.c -o main.exe -lraylib -lopengl32 -lgdi32 -lwinmm &amp;&amp; ./main.exe</code></pre>
+<pre class="code"><code class="lang-bash">gcc main.c -o main.exe -lraylib -lopengl32 -lgdi32 -lwinmm &amp;&amp; ./main.exe
+# note: the MSYS2 package is a shared lib, so main.exe needs libraylib.dll
+# (C:\msys64\mingw64\bin\libraylib.dll) next to it on other PCs.
+# For a self-contained .exe, link the static library instead:
+gcc main.c -o main.exe C:\msys64\mingw64\lib\libraylib.a -lglfw3 -lopengl32 -lgdi32 -lwinmm</code></pre>
 
 <h2>What each line does</h2>
 <ul>
