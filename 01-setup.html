@@ -17,8 +17,12 @@
     <nav>
       <div class="nav-section">Start</div>
       <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Setup</div>
+      <a href="01-setup.html">Setup & first window</a>
+      <a href="install-linux.html">Install: Linux</a>
+      <a href="install-macos.html">Install: macOS</a>
+      <a href="install-windows.html">Install: Windows</a>
       <div class="nav-section">Lessons</div>
-      <a href="01-setup.html">1. Setup & first window</a>
       <a href="02-game-loop.html">2. The game loop</a>
       <a href="03-shapes.html">3. Shapes & colors</a>
       <a href="04-text.html">4. Text & fonts</a>
@@ -43,16 +47,12 @@
 </ul>
 
 <h2>2. Install raylib</h2>
-<p><strong>Linux (build from source, always works):</strong></p>
-<pre class="code"><code class="lang-bash">sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
-git clone --depth 1 https://github.com/raysan5/raylib.git
-cd raylib/src
-make PLATFORM=PLATFORM_DESKTOP        # builds libraylib.a
-# optional, system-wide install:
-sudo make install</code></pre>
-<p><strong>Linux (package manager, if available):</strong> on recent Debian/Ubuntu you can try <code>sudo apt install libraylib-dev</code>.</p>
-<p><strong>macOS:</strong> <code>brew install raylib</code></p>
-<p><strong>Windows:</strong> <code>pacman -S mingw-w64-x86_64-raylib</code> in MSYS2, or install via <code>vcpkg</code>, or download the prebuilt installer from the <a href="https://github.com/raysan5/raylib/releases">raylib releases</a>.</p>
+<p>Installation is different per operating system &mdash; each platform has its own page with tested instructions:</p>
+<ul>
+<li><a href="install-linux.html"><strong>Linux</strong></a> &mdash; apt dependencies + build from source</li>
+<li><a href="install-macos.html"><strong>macOS</strong></a> &mdash; Homebrew</li>
+<li><a href="install-windows.html"><strong>Windows</strong></a> &mdash; MSYS2 (UCRT64), vcpkg, or prebuilt release</li>
+</ul>
 
 <h2>3. Your first program</h2>
 <p>Create <code>main.c</code>:</p>
@@ -97,7 +97,7 @@ int main(void)
 <h2>Try it</h2>
 <p>Change the window size and title, and change <code>RAYWHITE</code> to <code>BLACK</code> (then use <code>WHITE</code> for the text so it stays visible). Recompile, run, observe.</p>
 
-<div class="pager"><a class="prev" href="index.html">&larr; Home</a><a class="next" href="02-game-loop.html">The Game Loop &rarr;</a></div>
+<div class="pager"><a class="prev" href="index.html">&larr; Home</a><a class="next" href="install-linux.html">Install on Linux &rarr;</a></div>
   </main>
 </div>
 <script src="assets/highlight.js"></script>

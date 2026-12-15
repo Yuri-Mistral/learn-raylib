@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install on macOS &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Setup</div>
+      <a href="01-setup.html">Setup & first window</a>
+      <a href="install-linux.html">Install: Linux</a>
+      <a href="install-macos.html">Install: macOS</a>
+      <a href="install-windows.html">Install: Windows</a>
+      <div class="nav-section">Lessons</div>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1>Install on macOS</h1>
+<p class="lede">Homebrew makes this a two-command job. Works on both Apple Silicon and Intel Macs.</p>
+
+<h2>1. Install a compiler</h2>
+<pre class="code"><code class="lang-bash">xcode-select --install        # or: brew install llvm</code></pre>
+
+<h2>2. Install raylib</h2>
+<pre class="code"><code class="lang-bash">brew install raylib</code></pre>
+
+<h2>3. Compile your first program</h2>
+<pre class="code"><code class="lang-bash">cc main.c -o main -lraylib -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo
+./main</code></pre>
+<p>Homebrew installs into <code>/opt/homebrew</code> (Apple Silicon) or <code>/usr/local</code> (Intel) and gcc/clang find it automatically &mdash; no extra flags needed.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><code>raylib.h: No such file or directory</code> &rarr; Homebrew isn't on the compiler's search path; run <code>brew doctor</code> and reinstall raylib.</li>
+<li>Link errors mentioning frameworks &rarr; you forgot the <code>-framework</code> flags in the compile command.</li>
+</ul>
+
+<div class="pager"><a class="prev" href="install-linux.html">&larr; Install on Linux</a><a class="next" href="install-windows.html">Install on Windows &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

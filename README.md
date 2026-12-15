@@ -1,15 +1,18 @@
 # raylib with C — a concept-per-page learning site
 
 A static, dependency-free website that teaches [raylib](https://www.raylib.com) (C game-programming library)
-to someone who already knows C. One concept per page, ending with two complete projects:
-a music player and a small game (Coin Catcher).
+to someone who already knows C. One concept per page, with dedicated per-platform install pages,
+ending with two complete projects: a music player and a small game (Coin Catcher).
 
 ## Pages
 
-| Page | Concept |
+| Page | Content |
 |------|---------|
 | `index.html` | Home, prerequisites, learning path |
-| `01-setup.html` | Installing raylib, first window (Linux/macOS/Windows) |
+| `01-setup.html` | Setup overview & first window |
+| `install-linux.html` | Install on Linux (apt + build from source) |
+| `install-macos.html` | Install on macOS (Homebrew) |
+| `install-windows.html` | Install on Windows (MSYS2 UCRT64, vcpkg, prebuilt, DLL caveat) |
 | `02-game-loop.html` | The game loop, FPS, delta time |
 | `03-shapes.html` | Shapes & colors |
 | `04-text.html` | Text & fonts |
@@ -36,7 +39,7 @@ Or simply open `index.html` in a browser. No build step, no dependencies.
 ## Structure
 
 ```
-index.html, 01..11-*.html   pages
-assets/style.css            theme
-assets/highlight.js         tiny C syntax highlighter + copy buttons + active-nav
+index.html, 01..11-*.html, install-*.html   pages
+assets/style.css                            theme
+assets/highlight.js                         tiny C syntax highlighter + copy buttons + active-nav
 ```

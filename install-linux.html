@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install on Linux &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Setup</div>
+      <a href="01-setup.html">Setup & first window</a>
+      <a href="install-linux.html">Install: Linux</a>
+      <a href="install-macos.html">Install: macOS</a>
+      <a href="install-windows.html">Install: Windows</a>
+      <div class="nav-section">Lessons</div>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1>Install on Linux</h1>
+<p class="lede">Two ways: build raylib from source (always works), or use your distro's package if it has one.</p>
+
+<h2>1. Install the build tools and X11/OpenGL dev libraries</h2>
+<pre class="code"><code class="lang-bash"># Debian/Ubuntu:
+sudo apt install build-essential make git libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev</code></pre>
+<p>On other distros, install the equivalents: a C compiler, <code>make</code>, and the X11 + OpenGL development headers.</p>
+
+<h2>2. Build raylib from source</h2>
+<pre class="code"><code class="lang-bash">git clone --depth 1 https://github.com/raysan5/raylib.git
+cd raylib/src
+make PLATFORM=PLATFORM_DESKTOP        # produces libraylib.a in this folder</code></pre>
+
+<h2>3. (Optional) Install system-wide</h2>
+<pre class="code"><code class="lang-bash">sudo make install     # puts raylib.h + libraylib.a into /usr/local</code></pre>
+<p>On recent Debian/Ubuntu you can skip compiling and try <code>sudo apt install libraylib-dev</code> instead.</p>
+
+<h2>4. Compile your first program</h2>
+<pre class="code"><code class="lang-bash"># if you did NOT run 'sudo make install', point gcc at the build folder:
+gcc main.c -o main -I$HOME/raylib/src -L$HOME/raylib/src -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+# if you DID install system-wide:
+gcc main.c -o main -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+./main</code></pre>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><code>cannot find -lraylib</code> &rarr; raylib isn't built/installed; redo step 2 (or 3).</li>
+<li>Errors about missing <code>X11/...</code> headers &rarr; the dev packages in step 1 weren't installed.</li>
+<li>Black screen at runtime &rarr; your GPU driver lacks OpenGL 3.3; update the driver, or rebuild raylib with <code>GRAPHICS_API_OPENGL_21</code> for old hardware.</li>
+</ul>
+
+<div class="pager"><a class="prev" href="01-setup.html">&larr; Setup &amp; Your First Window</a><a class="next" href="install-macos.html">Install on macOS &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

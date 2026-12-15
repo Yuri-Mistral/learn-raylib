@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install on Windows &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Setup</div>
+      <a href="01-setup.html">Setup & first window</a>
+      <a href="install-linux.html">Install: Linux</a>
+      <a href="install-macos.html">Install: macOS</a>
+      <a href="install-windows.html">Install: Windows</a>
+      <div class="nav-section">Lessons</div>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a></nav>
+  </aside>
+  <main class="content">
+<h1>Install on Windows (MSYS2)</h1>
+<p class="lede">The reliable path: MSYS2 with the UCRT64 environment. (Tested: the raylib package currently exists in the ucrt64/clang64 repos, not mingw64.)</p>
+
+<h2>1. Install MSYS2</h2>
+<p>Download and run the installer from <a href="https://www.msys2.org">msys2.org</a> (default location <code>C:\msys64</code>).</p>
+
+<h2>2. Open the right terminal</h2>
+<p>From the Start menu open <strong>MSYS2 UCRT64</strong>. The package name depends on the environment:</p>
+<table class="path">
+<tr><th>Terminal</th><th>raylib package</th></tr>
+<tr><td>MSYS2 UCRT64 (recommended)</td><td><code>mingw-w64-ucrt-x86_64-raylib</code></td></tr>
+<tr><td>MSYS2 CLANG64</td><td><code>mingw-w64-clang-x86_64-raylib</code></td></tr>
+<tr><td>MSYS2 MINGW64</td><td>not currently packaged &mdash; use UCRT64, or build from source (below)</td></tr>
+</table>
+<div class="warn"><strong>Watch out:</strong> <code>error: target not found</code> almost always means a stale package database or the wrong terminal. In the UCRT64 terminal, run <code>pacman -Syu</code> first, and check <code>echo $MSYSTEM</code> prints <code>UCRT64</code>.</div>
+
+<h2>3. Install the toolchain and raylib (UCRT64 terminal)</h2>
+<pre class="code"><code class="lang-bash">pacman -Syu
+pacman -S mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-raylib
+# verify:
+pacman -Ss raylib | grep ucrt
+gcc --version</code></pre>
+
+<h2>4. Compile your first program</h2>
+<pre class="code"><code class="lang-bash">gcc main.c -o main.exe -lraylib -lopengl32 -lgdi32 -lwinmm
+./main.exe</code></pre>
+
+<h2>5. The DLL caveat (important when sharing your .exe)</h2>
+<p>The MSYS2 package builds raylib as a <strong>shared library</strong>. Your <code>main.exe</code> runs fine inside the MSYS2 terminal, but on another PC it needs <code>libraylib.dll</code> (and <code>libglfw3.dll</code>) copied next to it from <code>C:\msys64\ucrt64\bin</code>.</p>
+<p>For a <strong>self-contained .exe</strong> that runs on any 64-bit Windows PC, link the static library instead:</p>
+<pre class="code"><code class="lang-bash">gcc main.c -o main.exe C:\msys64\ucrt64\lib\libraylib.a -lglfw3 -lopengl32 -lgdi32 -lwinmm</code></pre>
+
+<h2>Alternative: build raylib from source in MINGW64</h2>
+<pre class="code"><code class="lang-bash"># in the MSYS2 MINGW64 terminal:
+pacman -S git make mingw-w64-x86_64-toolchain
+git clone --depth 1 https://github.com/raysan5/raylib.git
+cd raylib/src &amp;&amp; make PLATFORM=PLATFORM_DESKTOP
+# back in your project folder:
+gcc main.c -o main.exe -IC:\msys64\home\$USER\raylib\src -LC:\msys64\home\$USER\raylib\src -lraylib -lopengl32 -lgdi32 -lwinmm</code></pre>
+<p>This bundles raylib's own GLFW, so the resulting exe has no extra DLL dependencies at all.</p>
+
+<h2>Other options</h2>
+<ul>
+<li><strong>vcpkg:</strong> <code>vcpkg install raylib:x64-windows</code>, then build with CMake or pass the include/lib paths to your compiler.</li>
+<li><strong>Prebuilt release:</strong> download <code>raylib-5.5_win64_mingw-w64.zip</code> from the <a href="https://github.com/raysan5/raylib/releases">raylib releases</a>, extract to <code>C:aylib</code>, and compile with <code>-IC:/raylib/include -LC:/raylib/lib</code>.</li>
+</ul>
+
+<div class="pager"><a class="prev" href="install-macos.html">&larr; Install on macOS</a><a class="next" href="02-game-loop.html">The Game Loop &rarr;</a></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>
