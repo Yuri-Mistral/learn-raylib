@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,7 +56,7 @@ int main(int argc, char **argv)
     SetTargetFPS(60);
 
     Music music = LoadMusicStream(musicPath);
-    if (!IsMusicReady(music)) {
+    if (!IsMusicValid(music)) {
         TraceLog(LOG_ERROR, "Could not load: %s", musicPath);
         CloseAudioDevice();
         CloseWindow();
@@ -128,7 +129,7 @@ cc player.c -o player -lraylib -framework OpenGL -framework Cocoa -framework IOK
 
 <h2>How it works</h2>
 <ul>
-<li><code>LoadMusicStream(argv[1])</code> opens the file for streaming; <code>IsMusicReady</code> checks it loaded (called <code>IsMusicValid</code> in raylib 5.5). If no argument is given it falls back to <code>music.mp3</code> in the same folder.</li>
+<li><code>LoadMusicStream(argv[1])</code> opens the file for streaming; <code>IsMusicValid</code> checks it loaded (raylib 5.5 and later). If no argument is given it falls back to <code>music.mp3</code> in the same folder.</li>
 <li><code>UpdateMusicStream(music)</code> at the top of the loop is what actually plays the audio &mdash; without it the song would be silent.</li>
 <li>The progress bar is just two rectangles: a dark track and a green fill whose width is <code>elapsed / length</code>.</li>
 <li>Times are formatted with <code>%02d:%02d</code> via <code>TextFormat</code>.</li>
