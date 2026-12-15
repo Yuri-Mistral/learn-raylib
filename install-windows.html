@@ -73,6 +73,7 @@ gcc --version</code></pre>
 gcc main.c -o main.exe C:\msys64\home\$USER\raylib\src\libraylib.a -lopengl32 -lgdi32 -lwinmm
 # NO -lglfw3 needed - and no DLLs to copy. Double-click works anywhere.</code></pre>
 <div class="warn"><strong>Watch out:</strong> Linking <code>libraylib.a</code> with <code>-lglfw3</code> does <em>not</em> give a standalone exe: <code>-lglfw3</code> still picks the <em>shared</em> <code>libglfw3.dll</code>, so the exe still needs that DLL beside it.</div>
+<div class="warn"><strong>Watch out:</strong> These commands run in the MSYS2 <em>bash</em> shell, where <code>\</code> is an escape character: <code>C:\msys64\...</code> gets mangled. Use POSIX paths (<code>~/raylib/...</code>, forward slashes) or quote Windows paths.</div>
 <h2>6. Build raylib from source in MINGW64 (for Option B)</h2>
 <p><strong>Nothing to uninstall</strong> &mdash; the UCRT64 packages don't interfere. (Optional cleanup: <code>pacman -R mingw-w64-ucrt-x86_64-raylib</code> in the UCRT64 terminal.) The key habit: always link your own <code>libraylib.a</code> <strong>by full path</strong>, never <code>-lraylib</code>, so you can never accidentally pick up a shared package build.</p>
 <pre class="code"><code class="lang-bash"># in the MSYS2 MINGW64 terminal:
@@ -80,8 +81,10 @@ pacman -S git make mingw-w64-x86_64-toolchain
 git clone --depth 1 https://github.com/raysan5/raylib.git ~/raylib
 cd ~/raylib/src &amp;&amp; make PLATFORM=PLATFORM_DESKTOP -j$(nproc)   # -&gt; libraylib.a (bundled GLFW)</code></pre>
 <p>Link with no <code>-lglfw3</code> (GLFW is bundled) and verify with <code>objdump -p main.exe | grep "DLL Name"</code> &mdash; only Windows system DLLs should appear. The resulting exe runs on any 64-bit Windows PC by double-click.</p>
-<pre class="code"><code class="lang-bash"># compile: own static lib by FULL PATH, no -lraylib, no -lglfw3:
-gcc main.c -o main.exe -IC:\msys64\home\YOURNAME\raylib\src C:\msys64\home\YOURNAME\raylib\src\libraylib.a -lopengl32 -lgdi32 -lwinmm
+<pre class="code"><code class="lang-bash"># compile in the MINGW64 bash shell: own static lib by FULL PATH, no -lraylib, no -lglfw3.
+# Use POSIX paths (~/...) - backslashes are escape characters in bash!
+ls ~/raylib/src/libraylib.a                                  # confirm the library exists
+gcc main.c -o main.exe -I~/raylib/src ~/raylib/src/libraylib.a -lopengl32 -lgdi32 -lwinmm
 objdump -p main.exe | grep "DLL Name"    # should list only system DLLs</code></pre>
 
 <h2>Other options</h2>
