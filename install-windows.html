@@ -80,12 +80,13 @@ gcc main.c -o main.exe C:\msys64\home\$USER\raylib\src\libraylib.a -lopengl32 -l
 pacman -S git make mingw-w64-x86_64-toolchain
 git clone --depth 1 https://github.com/raysan5/raylib.git ~/raylib
 cd ~/raylib/src &amp;&amp; make PLATFORM=PLATFORM_DESKTOP -j$(nproc)   # -&gt; libraylib.a (bundled GLFW)</code></pre>
-<p>Link with no <code>-lglfw3</code> (GLFW is bundled) and verify with <code>objdump -p main.exe | grep "DLL Name"</code> &mdash; only Windows system DLLs should appear. The resulting exe runs on any 64-bit Windows PC by double-click.</p>
+<p>Link with no <code>-lglfw3</code> (GLFW is bundled) and verify with <code>objdump -p main.exe | grep "DLL Name"</code> &mdash; only Windows system DLLs should appear.</p>
 <pre class="code"><code class="lang-bash"># compile in the MINGW64 bash shell: own static lib by FULL PATH, no -lraylib, no -lglfw3.
 # Use POSIX paths (~/...) - backslashes are escape characters in bash!
 ls ~/raylib/src/libraylib.a                                  # confirm the library exists
 gcc main.c -o main.exe -I~/raylib/src ~/raylib/src/libraylib.a -lopengl32 -lgdi32 -lwinmm
 objdump -p main.exe | grep "DLL Name"    # should list only system DLLs</code></pre>
+<div class="tip"><strong>Why this matters:</strong> because the exe has <em>no third-party DLL dependencies</em>, building raylib from source is the easy way to create a <strong>standalone app</strong>: zip <code>main.exe</code> together with its asset files (images, sounds, music) and it runs on any 64-bit Windows PC by double-click &mdash; no installer, no DLLs to copy, no MSYS2 on the target machine. Ideal for sharing small raylib tools and games.</div>
 
 <h2>Other options</h2>
 <ul>
