@@ -87,6 +87,7 @@ ls ~/raylib/src/libraylib.a                                  # confirm the libra
 gcc main.c -o main.exe -I~/raylib/src ~/raylib/src/libraylib.a -lopengl32 -lgdi32 -lwinmm
 objdump -p main.exe | grep "DLL Name"    # should list only system DLLs</code></pre>
 <div class="tip"><strong>Why this matters:</strong> because the exe has <em>no third-party DLL dependencies</em>, building raylib from source is the easy way to create a <strong>standalone app</strong>: zip <code>main.exe</code> together with its asset files (images, sounds, music) and it runs on any 64-bit Windows PC by double-click &mdash; no installer, no DLLs to copy, no MSYS2 on the target machine. Ideal for sharing small raylib tools and games.</div>
+<div class="tip"><strong>No console window on double-click:</strong> MinGW builds console apps by default, which is why a terminal pops up. Add <code>-mwindows</code> to the link flags and the exe runs as a pure GUI app: <code>gcc main.c -o main.exe -I~/raylib/src ~/raylib/src/libraylib.a -lopengl32 -lgdi32 -lwinmm -mwindows</code>. (Trade-off: <code>printf</code> output is no longer visible &mdash; log to a file if you need it.)</div>
 
 <h2>Other options</h2>
 <ul>
