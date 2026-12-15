@@ -63,19 +63,22 @@ gcc --version</code></pre>
 <pre class="code"><code class="lang-bash">gcc main.c -o main.exe -lraylib -lopengl32 -lgdi32 -lwinmm
 ./main.exe</code></pre>
 
-<h2>5. The DLL caveat (important when sharing your .exe)</h2>
-<p>The MSYS2 package builds raylib as a <strong>shared library</strong>. Your <code>main.exe</code> runs fine inside the MSYS2 terminal, but on another PC it needs <code>libraylib.dll</code> (and <code>libglfw3.dll</code>) copied next to it from <code>C:\msys64\ucrt64\bin</code>.</p>
-<p>For a <strong>self-contained .exe</strong> that runs on any 64-bit Windows PC, link the static library instead:</p>
-<pre class="code"><code class="lang-bash">gcc main.c -o main.exe C:\msys64\ucrt64\lib\libraylib.a -lglfw3 -lopengl32 -lgdi32 -lwinmm</code></pre>
-
-<h2>Alternative: build raylib from source in MINGW64</h2>
+<h2>5. Making the .exe run by double-clicking (the DLL caveat)</h2>
+<p>The MSYS2 package builds raylib as a <strong>shared library</strong>: your <code>main.exe</code> works inside the MSYS2 terminal (because <code>ucrt64\bin</code> is on the PATH there), but outside it Windows can't find the DLLs.</p>
+<p>To see exactly what your exe depends on, run this in the UCRT64 terminal:</p>
+<pre class="code"><code class="lang-bash">objdump -p main.exe | grep "DLL Name"     # lists every DLL the exe needs at runtime</code></pre>
+<p><strong>Option A &mdash; copy the DLLs next to the .exe</strong> (quickest): copy <code>libraylib.dll</code> and <code>libglfw3.dll</code> from <code>C:\msys64\ucrt64\bin</code> into the same folder as <code>main.exe</code>. Now double-clicking works.</p>
+<p><strong>Option B &mdash; truly self-contained .exe</strong> (recommended): do NOT use the MSYS2 raylib package. Build raylib from source (step 6 below), which bundles its own GLFW, then link only the static archive &mdash; no <code>-lglfw3</code> at all:</p>
+<pre class="code"><code class="lang-bash"># raylib built from source (step 6) -&gt; static libraylib.a with bundled GLFW:
+gcc main.c -o main.exe C:\msys64\home\$USER\raylib\src\libraylib.a -lopengl32 -lgdi32 -lwinmm
+# NO -lglfw3 needed - and no DLLs to copy. Double-click works anywhere.</code></pre>
+<div class="warn"><strong>Watch out:</strong> Linking <code>libraylib.a</code> with <code>-lglfw3</code> does <em>not</em> give a standalone exe: <code>-lglfw3</code> still picks the <em>shared</em> <code>libglfw3.dll</code>, so the exe still needs that DLL beside it.</div>
+<h2>6. Build raylib from source in MINGW64 (for Option B)</h2>
 <pre class="code"><code class="lang-bash"># in the MSYS2 MINGW64 terminal:
 pacman -S git make mingw-w64-x86_64-toolchain
 git clone --depth 1 https://github.com/raysan5/raylib.git
-cd raylib/src &amp;&amp; make PLATFORM=PLATFORM_DESKTOP
-# back in your project folder:
-gcc main.c -o main.exe -IC:\msys64\home\$USER\raylib\src -LC:\msys64\home\$USER\raylib\src -lraylib -lopengl32 -lgdi32 -lwinmm</code></pre>
-<p>This bundles raylib's own GLFW, so the resulting exe has no extra DLL dependencies at all.</p>
+cd raylib/src &amp;&amp; make PLATFORM=PLATFORM_DESKTOP     # builds libraylib.a with bundled GLFW</code></pre>
+<p>This bundles raylib's own GLFW, so the resulting exe only needs Windows system DLLs and runs on any 64-bit Windows PC.</p>
 
 <h2>Other options</h2>
 <ul>
