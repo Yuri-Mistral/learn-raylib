@@ -80,6 +80,17 @@ CloseWindow();</code></pre>
 <div class="tip"><strong>Tip:</strong> Remember: y increases <em>downward</em>. <code>(0, 0)</code> is the top-left corner.</div>
 <h2>Try it</h2>
 <p>Draw a simple picture &mdash; a house (rectangle + triangle roof), a sun (yellow circle), grass (green rectangle at the bottom). Then redraw it with your custom colors.</p>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>void DrawRectangle(int posX, int posY, int width, int height, Color color);</code><p>Filled rectangle; (posX, posY) is the top-left corner, in pixels.</p></div>
+<div class="sig"><code>void DrawRectangleRec(Rectangle rec, Color color);</code><p>Same, taking a <code>Rectangle{x, y, width, height}</code> struct.</p></div>
+<div class="sig"><code>void DrawRectangleLines(int posX, int posY, int width, int height, Color color);</code><p>Rectangle outline only.</p></div>
+<div class="sig"><code>void DrawCircle(int centerX, int centerY, float radius, Color color);</code><p>Filled circle around (centerX, centerY).</p></div>
+<div class="sig"><code>void DrawCircleV(Vector2 center, float radius, Color color);</code><p>Same, center as <code>Vector2</code>: <code>DrawCircleV((Vector2){x, y}, r, c)</code>.</p></div>
+<div class="sig"><code>void DrawLine(int startPosX, int startPosY, int endPosX, int endPosY, Color color);</code><p>1-pixel line between two points.</p></div>
+<div class="sig"><code>void DrawTriangle(Vector2 v1, Vector2 v2, Vector2 v3, Color color);</code><p>Filled triangle from three vertices.</p></div>
+<div class="sig"><code>Color Fade(Color color, float alpha);</code><p>Returns <code>color</code> with transparency <code>alpha</code> (0.0 = invisible, 1.0 = opaque).</p></div>
+<div class="sig"><code>struct Vector2 { float x, y; }; struct Rectangle { float x, y, width, height; }; struct Color { unsigned char r, g, b, a; }</code><p>The basic raylib structs — plain C.</p></div>
 
 <div class="pager"><a class="prev" href="02-game-loop.html">&larr; The Game Loop</a><a class="next" href="04-text.html">Text &amp; Fonts &rarr;</a></div>
   </main>

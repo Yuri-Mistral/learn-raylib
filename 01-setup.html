@@ -98,6 +98,15 @@ int main(void)
 <div class="tip"><strong>Tip:</strong> Linker errors like <code>cannot find -lraylib</code> mean the compiler can't find the library &mdash; go back to step 2.</div>
 <h2>Try it</h2>
 <p>Change the window size and title, and change <code>RAYWHITE</code> to <code>BLACK</code> (then use <code>WHITE</code> for the text so it stays visible). Recompile, run, observe.</p>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>void InitWindow(int width, int height, const char *title);</code><p>Opens a window of <code>width</code>x<code>height</code> pixels with the given title bar text.</p></div>
+<div class="sig"><code>void SetTargetFPS(int fps);</code><p>Caps the game loop at <code>fps</code> frames per second (60 is standard).</p></div>
+<div class="sig"><code>bool WindowShouldClose(void);</code><p>Returns <code>true</code> when the user pressed ESC or clicked the close button — the loop condition.</p></div>
+<div class="sig"><code>void BeginDrawing(void); / void EndDrawing(void);</code><p>Everything you draw must go between these two calls; one pair per frame.</p></div>
+<div class="sig"><code>void ClearBackground(Color color);</code><p>Fills the whole frame with <code>color</code>. Call first, before any Draw* call.</p></div>
+<div class="sig"><code>void DrawText(const char *text, int posX, int posY, int fontSize, Color color);</code><p>Draws <code>text</code> at pixel position (posX, posY) with the built-in font.</p></div>
+<div class="sig"><code>void CloseWindow(void);</code><p>Closes the window and frees all raylib resources. Call once at the end.</p></div>
 
 <div class="pager"><a class="prev" href="index.html">&larr; Home</a><a class="next" href="install-linux.html">Install on Linux &rarr;</a></div>
   </main>

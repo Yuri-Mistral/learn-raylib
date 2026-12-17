@@ -79,6 +79,13 @@ xxd -i assets/song.mp3 &gt; assets_song.h
 <li>Link with <code>-mwindows</code> so no console window pops up (see <a href="install-windows.html">Install on Windows</a>).</li>
 <li>Test the packaged build on a clean machine / clean folder — missing asset paths are the #1 distribution bug.</li>
 </ul>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>Image LoadImageFromMemory(const char *fileType, const unsigned char *fileData, int dataSize);</code><p>Decodes an image from a byte array (fileType = ".png", ".jpg"...) instead of disk.</p></div>
+<div class="sig"><code>Texture2D LoadTextureFromImage(Image image);</code><p>Uploads a decoded image to the GPU. Free the image with <code>UnloadImage</code> after.</p></div>
+<div class="sig"><code>Wave LoadWaveFromMemory(const char *fileType, const unsigned char *fileData, int dataSize);</code><p>Decodes audio from memory (".wav", ".ogg"...).</p></div>
+<div class="sig"><code>Sound LoadSoundFromWave(Wave wave);</code><p>Creates a playable sound from a decoded wave. Free with <code>UnloadWave</code>.</p></div>
+<div class="sig"><code>Music LoadMusicStreamFromMemory(const char *fileType, const unsigned char *data, int dataSize);</code><p>Streams music from memory, e.g. ".mp3" (raylib 5.x).</p></div>
 
 <div class="pager"><a class="prev" href="11-next-steps.html">&larr; Next Steps</a><span></span></div>
   </main>

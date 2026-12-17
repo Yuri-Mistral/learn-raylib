@@ -92,6 +92,16 @@ int main(void)
 <div class="tip"><strong>Tip:</strong> Use <code>IsKeyDown</code> for continuous movement and <code>IsKeyPressed</code> for one-shot actions like jumping or pausing. Mixing them up is the most common beginner bug.</div>
 <h2>Try it</h2>
 <p>Make the square wrap around the screen edges instead of stopping, and add diagonal movement with WASD.</p>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>bool IsKeyDown(int key);</code><p><code>true</code> every frame while the key is held — use for continuous movement.</p></div>
+<div class="sig"><code>bool IsKeyPressed(int key);</code><p><code>true</code> only on the frame the key was pressed — use for one-shot actions.</p></div>
+<div class="sig"><code>bool IsKeyReleased(int key);</code><p><code>true</code> only on the frame the key was released.</p></div>
+<div class="sig"><code>Vector2 GetMousePosition(void);</code><p>Mouse cursor position in pixels: <code>pos.x</code>, <code>pos.y</code>.</p></div>
+<div class="sig"><code>bool IsMouseButtonPressed(int button);</code><p><code>true</code> only on the click frame. Buttons: <code>MOUSE_BUTTON_LEFT</code>, <code>_RIGHT</code>, <code>_MIDDLE</code>.</p></div>
+<div class="sig"><code>bool IsMouseButtonDown(int button);</code><p><code>true</code> while the button is held.</p></div>
+<div class="sig"><code>void SetExitKey(int key);</code><p>Changes which key makes <code>WindowShouldClose()</code> return true (default <code>KEY_ESCAPE</code>; 0 disables).</p></div>
+<div class="sig"><code>Key constants: KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_SPACE, KEY_ENTER, KEY_A..KEY_Z ...</code><p>Pass these as the <code>key</code> argument.</p></div>
 
 <div class="pager"><a class="prev" href="04-text.html">&larr; Text &amp; Fonts</a><a class="next" href="06-textures.html">Images &amp; Textures &rarr;</a></div>
   </main>

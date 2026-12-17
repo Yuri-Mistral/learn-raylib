@@ -69,6 +69,14 @@ x += speed * dt;             // move 200 pixels every second, on any machine</co
 <div class="tip"><strong>Tip:</strong> Get into the habit now: <strong>update first, then draw</strong>. Input and physics never go inside <code>BeginDrawing</code>/<code>EndDrawing</code>.</div>
 <h2>Try it</h2>
 <p>Add <code>DrawText(TextFormat("FPS: %d", GetFPS()), 10, 10, 20, GREEN);</code> inside the drawing section and watch the number in the corner.</p>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>bool WindowShouldClose(void);</code><p>The heart of the loop: <code>while (!WindowShouldClose())</code> = one iteration per frame.</p></div>
+<div class="sig"><code>void BeginDrawing(void); / void EndDrawing(void);</code><p>Frame boundaries — update logic goes before, all drawing goes between.</p></div>
+<div class="sig"><code>void ClearBackground(Color color);</code><p>Erases the previous frame; nothing persists unless redrawn.</p></div>
+<div class="sig"><code>void SetTargetFPS(int fps);</code><p>Limits the loop to <code>fps</code> frames per second.</p></div>
+<div class="sig"><code>int GetFPS(void);</code><p>Returns the current actual frame rate (handy for an FPS counter).</p></div>
+<div class="sig"><code>float GetFrameTime(void);</code><p>Seconds elapsed since the previous frame (~0.016 at 60 FPS). Multiply speeds by it: <code>x += speed * GetFrameTime();</code></p></div>
 
 <div class="pager"><a class="prev" href="install-windows.html">&larr; Install on Windows</a><a class="next" href="03-shapes.html">Shapes &amp; Colors &rarr;</a></div>
   </main>

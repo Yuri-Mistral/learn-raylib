@@ -225,3 +225,23 @@ pre.code code {
   .nav-section { width: 100%; margin: 8px 0 2px; }
   .content { padding: 24px 20px 48px; }
 }
+
+/* ---- function reference cells ---- */
+.sig {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+.sig code {
+  display: block;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-soft);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+.sig p { margin: 0; font-size: 14px; color: var(--text); }

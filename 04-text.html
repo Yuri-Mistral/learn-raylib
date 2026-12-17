@@ -66,6 +66,15 @@ UnloadFont(font);</code></pre>
 <div class="warn"><strong>Watch out:</strong> If the font file is missing, raylib prints a warning and returns an invalid font. In raylib 5.x, check with <code>IsFontValid(font)</code> before using it.</div>
 <h2>Try it</h2>
 <p>Draw a centered title and a live counter that increments every second, e.g. <code>DrawText(TextFormat("Time: %.1f", GetTime()), ...)</code>. <code>GetTime()</code> returns seconds since <code>InitWindow</code>.</p>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>void DrawText(const char *text, int posX, int posY, int fontSize, Color color);</code><p>Draws text with the default font; (posX, posY) = top-left of the text.</p></div>
+<div class="sig"><code>int MeasureText(const char *text, int fontSize);</code><p>Width of <code>text</code> in pixels at <code>fontSize</code> — use it to center text.</p></div>
+<div class="sig"><code>const char *TextFormat(const char *text, ...);</code><p><code>printf</code>-style formatting into a small internal buffer; draw it immediately, don't store it.</p></div>
+<div class="sig"><code>Font LoadFont(const char *fileName);</code><p>Loads a .ttf font file. Check with <code>bool IsFontValid(Font)</code> (raylib 5.x).</p></div>
+<div class="sig"><code>void DrawTextEx(Font font, const char *text, Vector2 position, float fontSize, float spacing, Color tint);</code><p>Draws with a custom font and letter <code>spacing</code>.</p></div>
+<div class="sig"><code>void UnloadFont(Font font);</code><p>Frees a loaded font.</p></div>
+<div class="sig"><code>double GetTime(void);</code><p>Seconds since <code>InitWindow</code> — handy for timers.</p></div>
 
 <div class="pager"><a class="prev" href="03-shapes.html">&larr; Shapes &amp; Colors</a><a class="next" href="05-input.html">Keyboard &amp; Mouse Input &rarr;</a></div>
   </main>

@@ -109,6 +109,21 @@ int main(void)
 }</code></pre>
 <h2>Try it</h2>
 <p>This lesson is the foundation of <a href="09-music-player.html">Project 9: the music player</a>. Right now, try: play a sound every time SPACE is pressed, and start looping background music with <code>SetMusicVolume(music, 0.3f)</code>.</p>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>void InitAudioDevice(void); / void CloseAudioDevice(void);</code><p>Opens/closes the audio device. Call Init before loading any audio, Close before <code>CloseWindow()</code>.</p></div>
+<div class="sig"><code>Sound LoadSound(const char *fileName);</code><p>Loads a short effect (.wav/.ogg/.qoa) fully into memory. Check <code>bool IsSoundValid(Sound)</code>.</p></div>
+<div class="sig"><code>void PlaySound(Sound sound);</code><p>Plays a sound instantly; several can overlap.</p></div>
+<div class="sig"><code>void UnloadSound(Sound sound);</code><p>Frees a sound.</p></div>
+<div class="sig"><code>Music LoadMusicStream(const char *fileName);</code><p>Opens a long audio file (.mp3/.ogg/.wav/.flac) for streaming from disk.</p></div>
+<div class="sig"><code>void PlayMusicStream(Music music);</code><p>Starts playback.</p></div>
+<div class="sig"><code>void UpdateMusicStream(Music music);</code><p><strong>Must be called once every frame</strong> or the music stutters/stops.</p></div>
+<div class="sig"><code>void PauseMusicStream(Music music); / void ResumeMusicStream(Music music); / void StopMusicStream(Music music);</code><p>Playback control.</p></div>
+<div class="sig"><code>bool IsMusicStreamPlaying(Music music);</code><p>Whether the stream is currently playing.</p></div>
+<div class="sig"><code>void SetMusicVolume(Music music, float volume);</code><p>Volume from <code>0.0</code> (mute) to <code>1.0</code> (full).</p></div>
+<div class="sig"><code>float GetMusicTimePlayed(Music music); / float GetMusicTimeLength(Music music);</code><p>Elapsed / total seconds of the track — for progress bars.</p></div>
+<div class="sig"><code>void SeekMusicStream(Music music, float seconds);</code><p>Jumps to a position in seconds.</p></div>
+<div class="sig"><code>void UnloadMusicStream(Music music);</code><p>Frees the stream.</p></div>
 
 <div class="pager"><a class="prev" href="06-textures.html">&larr; Images &amp; Textures</a><a class="next" href="08-logic.html">Movement, Collision &amp; Game States &rarr;</a></div>
   </main>

@@ -64,6 +64,15 @@ DrawTexturePro(sheet, (Rectangle){ 0, 0, 32, 32 }, (Rectangle){ 400, 225, 64, 64
 
 <h2>Try it</h2>
 <p>Load an image, draw it spinning slowly: <code>rotation += 45 * GetFrameTime();</code> &mdash; you now have an animated sprite. Add arrow-key movement and you have the core of many games.</p>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>Texture2D LoadTexture(const char *fileName);</code><p>Loads an image file (png/jpg/bmp/tga/...) onto the GPU. Check with <code>bool IsTextureValid(Texture2D)</code>.</p></div>
+<div class="sig"><code>void DrawTexture(Texture2D texture, int posX, int posY, Color tint);</code><p>Draws the texture at its original size; <code>WHITE</code> tint = original colors.</p></div>
+<div class="sig"><code>void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);</code><p>Draws with rotation (degrees, around the center) and scale (1.0 = original size).</p></div>
+<div class="sig"><code>void DrawTexturePro(Texture2D texture, Rectangle source, Rectangle dest, Vector2 origin, float rotation, Color tint);</code><p>Full control — used for sprite sheets: <code>source</code> selects the piece of the image.</p></div>
+<div class="sig"><code>void SetTextureFilter(Texture2D texture, int filter);</code><p><code>TEXTURE_FILTER_BILINEAR</code> = smooth scaling; <code>TEXTURE_FILTER_POINT</code> = pixelated (pixel art).</p></div>
+<div class="sig"><code>void UnloadTexture(Texture2D texture);</code><p>Frees the texture.</p></div>
+<div class="sig"><code>int GetScreenWidth(void); / int GetScreenHeight(void);</code><p>Current window size in pixels — for centering: <code>x = (GetScreenWidth() - tex.width) / 2</code>.</p></div>
 
 <div class="pager"><a class="prev" href="05-input.html">&larr; Keyboard &amp; Mouse Input</a><a class="next" href="07-audio.html">Sound &amp; Music &rarr;</a></div>
   </main>

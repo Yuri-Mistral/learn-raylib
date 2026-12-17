@@ -181,6 +181,14 @@ gcc game.c -o game.exe -lraylib -lopengl32 -lgdi32 -lwinmm &amp;&amp; ./game.exe
 <li>Keep a high score with a simple text file.</li>
 </ul>
 <div class="tip"><strong>Tip:</strong> You finished the course: you can now open a window, draw shapes/sprites/text, read input, play audio, move and collide objects, and structure a real program.</div>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>float GetFrameTime(void);</code><p>Delta time — all movement is <code>speed * dt</code> so the game runs at the same speed on any PC.</p></div>
+<div class="sig"><code>int GetRandomValue(int min, int max);</code><p>Random spawn positions and speeds for the coins.</p></div>
+<div class="sig"><code>bool IsKeyDown(int key); / bool IsKeyPressed(int key);</code><p>Held keys for movement; pressed keys for ENTER (start/restart).</p></div>
+<div class="sig"><code>bool CheckCollisionCircleRec(Vector2 center, float radius, Rectangle rec);</code><p>Coin caught when its circle overlaps the basket rectangle.</p></div>
+<div class="sig"><code>void DrawRectangleRec(Rectangle rec, Color color); / void DrawCircleV(Vector2 center, float radius, Color color);</code><p>Drawing the basket and the coins.</p></div>
+<div class="sig"><code>const char *TextFormat(const char *text, ...);</code><p>Formats score/lives into a string for <code>DrawText</code>.</p></div>
 
 <div class="pager"><a class="prev" href="09-music-player.html">&larr; Project: Music Player</a><a class="next" href="11-next-steps.html">Next Steps &rarr;</a></div>
   </main>

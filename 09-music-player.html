@@ -145,6 +145,18 @@ cc player.c -o player -lraylib -framework OpenGL -framework Cocoa -framework IOK
 <li>Add <code>KEY_N</code> / <code>KEY_P</code> for next/previous track, and shuffle with <code>GetRandomValue</code>.</li>
 <li>Play a <code>Sound</code> "click" on every key press.</li>
 </ul>
+<h2>Function reference</h2>
+<p>Exact signatures of everything used on this page:</p>
+<div class="sig"><code>Music LoadMusicStream(const char *fileName);</code><p>Opens the music file for streaming. Check <code>bool IsMusicStreamValid(Music)</code> (raylib 5.x).</p></div>
+<div class="sig"><code>void PlayMusicStream(Music music); / void StopMusicStream(Music music);</code><p>Start / stop (stop also rewinds).</p></div>
+<div class="sig"><code>void PauseMusicStream(Music music); / void ResumeMusicStream(Music music);</code><p>Pause / continue without rewinding.</p></div>
+<div class="sig"><code>void UpdateMusicStream(Music music);</code><p>Call once per frame — this is what actually plays the audio.</p></div>
+<div class="sig"><code>bool IsMusicStreamPlaying(Music music);</code><p>Playback state for the UI.</p></div>
+<div class="sig"><code>void SetMusicVolume(Music music, float volume);</code><p>0.0 .. 1.0.</p></div>
+<div class="sig"><code>float GetMusicTimePlayed(Music music); / float GetMusicTimeLength(Music music);</code><p>Seconds elapsed / total — drives the progress bar.</p></div>
+<div class="sig"><code>void SeekMusicStream(Music music, float seconds);</code><p>Skip forward/back by setting an absolute position.</p></div>
+<div class="sig"><code>void InitAudioDevice(void); / void CloseAudioDevice(void);</code><p>Audio setup/teardown around the whole program.</p></div>
+<div class="sig"><code>void UnloadMusicStream(Music music);</code><p>Frees the stream at exit.</p></div>
 
 <div class="pager"><a class="prev" href="08-logic.html">&larr; Movement, Collision &amp; Game States</a><a class="next" href="10-game.html">Project: Coin Catcher &rarr;</a></div>
   </main>
