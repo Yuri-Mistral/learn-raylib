@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ship It: Single-File Exe &middot; raylib with C</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🎮 raylib <span>with C</span></a>
+  <span class="tagline">from zero to your first games</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <div class="nav-section">Start</div>
+      <a href="index.html">Home & learning path</a>
+      <div class="nav-section">Setup</div>
+      <a href="01-setup.html">Setup & first window</a>
+      <a href="install-linux.html">Install: Linux</a>
+      <a href="install-macos.html">Install: macOS</a>
+      <a href="install-windows.html">Install: Windows</a>
+      <div class="nav-section">Lessons</div>
+      <a href="02-game-loop.html">2. The game loop</a>
+      <a href="03-shapes.html">3. Shapes & colors</a>
+      <a href="04-text.html">4. Text & fonts</a>
+      <a href="05-input.html">5. Keyboard & mouse</a>
+      <a href="06-textures.html">6. Images & textures</a>
+      <a href="07-audio.html">7. Sound & music</a>
+      <a href="08-logic.html">8. Collision & game states</a>
+      <div class="nav-section">Projects</div>
+      <a href="09-music-player.html">9. Music player</a>
+      <a href="10-game.html">10. Coin Catcher game</a>
+      <a href="11-next-steps.html">Next steps</a>
+      <a href="12-packaging.html">Ship it: single-file exe</a></nav>
+  </aside>
+  <main class="content">
+<h1>Ship It: One-File .exe vs Assets Folder</h1>
+<p class="lede">Two ways to distribute a raylib game — and how to embed assets directly into the executable if you want a single file.</p>
+
+<h2>How most games are actually shipped</h2>
+<p>Bigger games almost never embed everything in the .exe: they ship the executable plus data files (or packed archives), often wrapped in an installer. Single-file exes are typical for <em>small</em> tools and game-jam games. Both are fine — choose per project.</p>
+
+<h2>Option 1 (normal): exe + assets folder</h2>
+<p>Keep loading assets by path (<code>LoadTexture("assets/logo.png")</code> …) and zip the exe together with the assets folder. Simple, debuggable, and assets stay editable.</p>
+
+<h2>Option 2 (single file): embed assets in the .exe</h2>
+<p>Turn each asset into a C byte array at build time, then load it <em>from memory</em> instead of from disk. raylib has memory loaders for everything:</p>
+<pre class="code"><code class="lang-c">#include "assets_png.h"   // generated header: unsigned char assets_png[]; unsigned int assets_png_len;
+
+InitWindow(800, 450, "My Game");
+
+// texture from memory:
+Image img = LoadImageFromMemory(".png", assets_png, assets_png_len);
+Texture2D tex = LoadTextureFromImage(img);
+UnloadImage(img);
+
+// sound from memory:
+Wave wav = LoadWaveFromMemory(".wav", assets_wav, assets_wav_len);
+Sound snd = LoadSoundFromWave(wav);
+UnloadWave(wav);
+
+// music from memory (raylib 5.x):
+Music music = LoadMusicStreamFromMemory(".mp3", assets_mp3, assets_mp3_len);
+PlayMusicStream(music);</code></pre>
+<p>Generate the header (run once per asset, e.g. with <code>xxd -i</code>):</p>
+<pre class="code"><code class="lang-bash">xxd -i assets/logo.png &gt; assets_logo.h      # produces assets_logo.h with the byte array
+xxd -i assets/song.mp3 &gt; assets_song.h
+# then #include them and compile the generated arrays together with main.c</code></pre>
+<p>Compile the generated .c together with your game. The exe now contains the asset — no files needed at runtime. Caveats: the asset is visible to anyone who opens the binary (no real protection), and huge assets slow down compilation.</p>
+
+<h2>Option 3: Windows resources (windres)</h2>
+<p>On Windows you can embed files as PE resources: put <code>1 RCDATA "assets/song.mp3"</code> in a <code>.rc</code> file, run <code>windres resources.rc resources.o</code>, and link <code>resources.o</code> into the exe. At runtime, read them with <code>FindResource</code>/<code>LoadResource</code>/<code>LockResource</code> (Win32 API) and pass the bytes to the same <code>Load*FromMemory</code> functions — or extract them to a temp file and use the normal <code>Load*</code> calls.</p>
+
+<h2>Also remember</h2>
+<ul>
+<li>Link with <code>-mwindows</code> so no console window pops up (see <a href="install-windows.html">Install on Windows</a>).</li>
+<li>Test the packaged build on a clean machine / clean folder — missing asset paths are the #1 distribution bug.</li>
+</ul>
+
+<div class="pager"><a class="prev" href="11-next-steps.html">&larr; Next Steps</a><span></span></div>
+  </main>
+</div>
+<script src="assets/highlight.js"></script>
+</body>
+</html>

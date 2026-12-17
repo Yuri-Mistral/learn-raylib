@@ -23,6 +23,7 @@ ending with two complete projects: a music player and a small game (Coin Catcher
 | `09-music-player.html` | Project: music player (full source) |
 | `10-game.html` | Project: Coin Catcher (full source) |
 | `11-next-steps.html` | Resources & project ideas |
+| `12-packaging.html` | Shipping your game: single-file exe vs assets folder |
 
 ## Run locally
 
@@ -39,7 +40,7 @@ Or simply open `index.html` in a browser. No build step, no dependencies.
 ## Structure
 
 ```
-index.html, 01..11-*.html, install-*.html   pages
+index.html, 01..12-*.html, install-*.html   pages
 assets/style.css                            theme
 assets/highlight.js                         tiny C syntax highlighter + copy buttons + active-nav
 ```
